@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎉A message for u!</title>
+  <link rel="shortcut icon" type="image/png" href="img/favicon.png" />
+  <style>
+    body {
+      font-family: "Work Sans", sans-serif;
+      background-color: #f0f0f0;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    
+    .container {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      padding: 40px;
+      width: 80%;
+      max-width: 800px;
+      text-align: center;
+      box-sizing: border-box;
+    }
+    
+    h1 {
+      color: #333;
+      margin-bottom: 30px;
+    }
+    
+    .message-area {
+      width: 100%;
+      min-height: 400px;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 16px;
+      font-family: inherit;
+      resize: vertical;
+      margin-bottom: 20px;
+      line-height: 1.5;
+      box-sizing: border-box;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .message-display {
+      width: 100%;
+      min-height: 400px;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 16px;
+      font-family: inherit;
+      text-align: left;
+      line-height: 1.5;
+      margin-bottom: 20px;
+      background-color: #f9f9f9;
+      box-sizing: border-box;
+    }
+    
+    /* 响应式设计 */
+    @media (max-width: 768px) {
+      .container {
+        width: 95%;
+        padding: 20px;
+      }
+      
+      h1 {
+        font-size: 24px;
+        margin-bottom: 20px;
+      }
+      
+      .message-area,
+      .message-display {
+        min-height: 300px;
+        font-size: 14px;
+        padding: 15px;
+      }
+      
+      .btn {
+        padding: 8px 16px;
+        font-size: 14px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .container {
+        padding: 15px;
+      }
+      
+      h1 {
+        font-size: 20px;
+      }
+      
+      .message-area,
+      .message-display {
+        min-height: 250px;
+      }
+      
+      .btn-container {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .btn {
+        width: 100%;
+        max-width: 200px;
+      }
+    }
+    
+    .btn-container {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    
+    .btn {
+      background-color: #ff69b4;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    
+    .btn:hover {
+      background-color: #ff1493;
+    }
+    
+    .btn-secondary {
+      background-color: #6c757d;
+    }
+    
+    .btn-secondary:hover {
+      background-color: #5a6268;
+    }
+    
+    .back-link {
+      margin-top: 20px;
+      display: inline-block;
+      color: #333;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Message Board</h1>
+    <div id="messageDisplay" class="message-display"></div>
+    <textarea id="messageArea" class="message-area" placeholder="Write your message here..."></textarea>
+    <div class="btn-container">
+      <button id="editBtn" class="btn btn-secondary">Edit</button>
+      <button id="saveBtn" class="btn">Save</button>
+    </div>
+    <a href="birthday.html" class="back-link">Back to Birthday Page</a>
+  </div>
+  
+  <script>
+    // Get DOM elements
+    const messageDisplay = document.getElementById('messageDisplay');
+    const messageArea = document.getElementById('messageArea');
+    const editBtn = document.getElementById('editBtn');
+    const saveBtn = document.getElementById('saveBtn');
+    
+    // Load saved message from localStorage
+    function loadMessage() {
+      const savedMessage = localStorage.getItem('birthdayMessage');
+      if (savedMessage) {
+        messageDisplay.textContent = savedMessage;
+        messageArea.value = savedMessage;
+      } else {
+        messageDisplay.textContent = 'No message yet. Click Edit to start writing.';
+      }
+    }
+    
+    // Save message to localStorage
+    function saveMessage() {
+      const message = messageArea.value;
+      if (message) {
+        localStorage.setItem('birthdayMessage', message);
+        messageDisplay.textContent = message;
+        messageArea.style.display = 'none';
+        messageDisplay.style.display = 'block';
+        editBtn.style.display = 'inline-block';
+        saveBtn.style.display = 'none';
+      }
+    }
+    
+    // Edit message
+    function editMessage() {
+      messageArea.style.display = 'block';
+      messageDisplay.style.display = 'none';
+      editBtn.style.display = 'none';
+      saveBtn.style.display = 'inline-block';
+      messageArea.focus();
+    }
+    
+    // Initialize
+    function init() {
+      loadMessage();
+      messageArea.style.display = 'none';
+      saveBtn.style.display = 'none';
+      
+      // Add event listeners
+      editBtn.addEventListener('click', editMessage);
+      saveBtn.addEventListener('click', saveMessage);
+    }
+    
+    // Run initialization
+    init();
+  </script>
+</body>
+</html>

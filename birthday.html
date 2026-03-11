@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎉Happy Birthday!!! :)</title>
+  <link href="https://fonts.googleapis.com/css?family=Work+Sans:300,400" rel="stylesheet">
+  <link rel="shortcut icon" type="image/png" href="img/favicon.png" />
+  <link rel="stylesheet" href="style/style.css">
+  <style>
+    body {
+      background-color: #add8e6;
+      overflow: hidden;
+    }
+
+    .emoji {
+      position: absolute;
+      font-size: 32px;
+      pointer-events: none;
+      animation: fall linear infinite;
+      z-index: 0;
+      color: #333;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    
+    .emoji-toggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 100;
+      background-color: #ff69b4;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      font-size: 24px;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .emoji-toggle:hover {
+      transform: scale(1.1);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+    
+    .emoji-toggle.off {
+      background-color: #ccc;
+    }
+    
+    /* 响应式设计 */
+    @media (max-width: 768px) {
+      .container {
+        padding: 15px;
+      }
+      
+      .one h1 {
+        font-size: 28px;
+      }
+      
+      .two {
+        font-size: 16px;
+      }
+      
+      .three p {
+        font-size: 24px;
+      }
+      
+      .text-box {
+        width: 90%;
+        margin: 0 auto;
+      }
+      
+      .hbd-chatbox {
+        font-size: 14px;
+      }
+      
+      .idea-1, .idea-2, .idea-3, .idea-4, .idea-5 {
+        font-size: 16px;
+      }
+      
+      .lydia-dp {
+        width: 150px;
+        height: 150px;
+      }
+      
+      .hat {
+        width: 80px;
+        height: 80px;
+      }
+      
+      .wish h3 {
+        font-size: 24px;
+      }
+      
+      .wish h5 {
+        font-size: 14px;
+      }
+      
+      .baloons img {
+        width: 40px;
+        height: 40px;
+      }
+      
+      .nine p {
+        font-size: 14px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .one h1 {
+        font-size: 24px;
+      }
+      
+      .two {
+        font-size: 14px;
+      }
+      
+      .three p {
+        font-size: 20px;
+      }
+      
+      .text-box {
+        width: 95%;
+      }
+      
+      .hbd-chatbox {
+        font-size: 12px;
+      }
+      
+      .idea-1, .idea-2, .idea-3, .idea-4, .idea-5 {
+        font-size: 14px;
+      }
+      
+      .lydia-dp {
+        width: 120px;
+        height: 120px;
+      }
+      
+      .hat {
+        width: 60px;
+        height: 60px;
+      }
+      
+      .wish h3 {
+        font-size: 20px;
+      }
+      
+      .wish h5 {
+        font-size: 12px;
+      }
+      
+      .baloons img {
+        width: 30px;
+        height: 30px;
+      }
+      
+      .nine p {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="one">
+      <h1 class="one">
+        <span data-node-name="greeting">Hey</span>
+        <span data-node-name="name">YangQR</span>
+      </h1>
+      <p class="two" data-node-name="greetingText">I really like your name btw!</p>
+    </div>
+    <div class="three">
+      <p data-node-name="text1">It's your birthday!!! :D</p>
+    </div>
+    <div class="four">
+      <div class="text-box">
+        <p class="hbd-chatbox" data-node-name="textInChatBox">Happy birthday to you!! Yeee! Many many happy blah...</p>
+        <p class="fake-btn" data-node-name="sendButtonLabel">Send</p>
+      </div>
+    </div>
+    <div class="five">
+      <p class="idea-1" data-node-name="text2">That's what I was going to do.</p>
+      <p class="idea-2" data-node-name="text3">But then I stopped.</p>
+      <p class="idea-3">
+        <span data-node-name="text4">I realised, I wanted to do something</span>
+        <strong data-node-name="text4Adjective">special</strong>.</p>
+      <p class="idea-4" data-node-name="text5Entry">Because,</p>
+      <p class="idea-5">
+        <span data-node-name="text5Content">You are Special</span>
+        <span class="smiley" data-node-name="smiley">:)</span>
+      </p>
+      <p class="idea-6">
+        <span data-node-name="bigTextPart1">S</span>
+        <span data-node-name="bigTextPart2">O</span>
+      </p>
+    </div>
+    <div class="six">
+      <img src="img/lydia2.png" alt="" class="lydia-dp" data-node-name="imagePath">
+      <img src="img/hat.svg" alt="" class="hat">
+      <div class="wish">
+        <h3 class="wish-hbd" data-node-name="wishHeading">Happy Birthday!</h3>
+        <h5 data-node-name="wishText">May the js.prototypes always be with you! ;)</h5>
+      </div>
+    </div>
+    <div class="seven">
+      <div class="baloons">
+        <img src="img/ballon2.svg" alt="">
+        <img src="img/ballon1.svg" alt="">
+        <img src="img/ballon3.svg" alt="">
+        <img src="img/ballon1.svg" alt="">
+        <img src="img/ballon2.svg" alt="">
+        <img src="img/ballon3.svg" alt="">
+        <img src="img/ballon2.svg" alt="">
+        <img src="img/ballon3.svg" alt="">
+        <img src="img/ballon1.svg" alt="">
+        <img src="img/ballon2.svg" alt="">
+        <img src="img/ballon3.svg" alt="">
+        <img src="img/ballon2.svg" alt="">
+        <img src="img/ballon1.svg" alt="">
+        <img src="img/ballon3.svg" alt="">
+        <img src="img/ballon2.svg" alt="">
+        <img src="img/ballon3.svg" alt="">
+        <img src="img/ballon1.svg" alt="">
+        <img src="img/ballon2.svg" alt="">
+        <img src="img/ballon1.svg" alt="">
+        <img src="img/ballon3.svg" alt="">
+        <img src="img/ballon3.svg" alt="">
+        <img src="img/ballon1.svg" alt="">
+        <img src="img/ballon2.svg" alt="">
+        <img src="img/ballon3.svg" alt="">
+        <img src="img/ballon2.svg" alt="">
+        <img src="img/ballon1.svg" alt="">
+        <img src="img/ballon3.svg" alt="">
+        <img src="img/ballon2.svg" alt="">
+        <img src="img/ballon3.svg" alt="">
+        <img src="img/ballon1.svg" alt="">
+        <img src="img/ballon2.svg" alt="">
+        <img src="img/ballon1.svg" alt="">
+        <img src="img/ballon3.svg" alt="">
+      </div>
+    </div>
+    <div class="eight">
+      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="20" />
+      </svg>
+      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="20" />
+      </svg>
+      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="20" />
+      </svg>
+      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="20" />
+      </svg>
+      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="20" />
+      </svg>
+      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="20" />
+      </svg>
+      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="20" />
+      </svg>
+      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="20" />
+      </svg>
+      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="20" />
+      </svg>
+    </div>
+    <div class="nine">
+      <p data-node-name="outroText">Okay, now you get a message, click it to read📄.</p>
+      <p id="replay" data-node-name="replayText">Or click, if you want to watch it again.</p>
+      <p class="last-smile" data-node-name="outroSmiley">:)</p>
+    </div>
+  </div>
+  
+  <!-- Emoji开关按钮 -->
+  <button class="emoji-toggle" onclick="toggleEmojis()">😀</button>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/1.20.3/TweenMax.min.js"></script>
+  <script type="application/javascript" src="script/main.js"></script>
+
+  <script>
+    var emojis = ['🎁', '🎉', '🎂', '🎈', '🌟', '💖', '🎵', '🎸', '📱', '💄', '🎀', '💝', '🎯', '🎮', '🎲', '🎨', '🎭', '🎪', '🎡', '🎢', '🎠', '🎏', '🎀', '🎁', '🎗️', '🎟️', '🎫', '🎖️', '🏆', '🏅', '🎓', '🎒', '🎏', '🎀', '🎁', '🎗️', '🎊', '🎋', '🎍', '🎎', '🎏', '🎐', '🎑', '🎃', '🎄', '🎅', '🎆', '🎇', '🎈', '🎉', '🎊', '🎋', '🎍', '🎎', '🎏', '🎐', '🎑', '🎃', '🎄', '🎅', '🎆', '🎇', '🍰', '🍩', '🍪', '🍬', '🍭', '🍯', '🍓', '🍒', '🍑', '🍍', '🦄', '🐨', '🐼', '🐵', '🐸', '🐙', '🦋', '🌺', '🌸', '🌼', '🌻', '🌈', '🌟', '⭐', '💫', '✨', '🎯', '⚽', '🏀', '🎾', '🏐', '🏈', '🎿', '🏂', '🎣', '🎹', '🎺', '🎻', '📷', '📹', '🎯', '🎨', '🎭', '🎪', '🎡', '🎢', '🎠'];
+    
+    var emojisEnabled = true;
+    var emojiInterval;
+
+    function createEmoji() {
+      if (!emojisEnabled) return;
+      
+      var emoji = document.createElement('div');
+      emoji.className = 'emoji';
+      emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      emoji.style.left = Math.random() * 100 + '%';
+      emoji.style.top = '-50px';
+      emoji.style.animationDuration = (Math.random() * 5 + 3) + 's';
+      emoji.style.fontSize = (Math.random() * 20 + 24) + 'px';
+      document.body.appendChild(emoji);
+    }
+
+    function checkEmojis() {
+      var emojis = document.querySelectorAll('.emoji');
+      var windowHeight = window.innerHeight;
+
+      emojis.forEach(function(emoji) {
+        var rect = emoji.getBoundingClientRect();
+        if (rect.top > windowHeight) {
+          emoji.remove();
+        }
+      });
+
+      requestAnimationFrame(checkEmojis);
+    }
+
+    checkEmojis();
+    emojiInterval = setInterval(createEmoji, 100);
+
+    for (var i = 0; i < 50; i++) {
+      setTimeout(createEmoji, i * 50);
+    }
+    
+    // 切换emoji开关
+    function toggleEmojis() {
+      emojisEnabled = !emojisEnabled;
+      var toggleButton = document.querySelector('.emoji-toggle');
+      
+      if (emojisEnabled) {
+        toggleButton.classList.remove('off');
+        toggleButton.textContent = '😀';
+        // 重启emoji生成
+        emojiInterval = setInterval(createEmoji, 100);
+        // 初始创建一批emoji
+        for (var i = 0; i < 50; i++) {
+          setTimeout(createEmoji, i * 50);
+        }
+      } else {
+        toggleButton.classList.add('off');
+        toggleButton.textContent = '😴';
+        // 停止emoji生成
+        clearInterval(emojiInterval);
+        // 清除所有现有emoji
+        var existingEmojis = document.querySelectorAll('.emoji');
+        existingEmojis.forEach(function(emoji) {
+          emoji.remove();
+        });
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎉Happy Birthday!</title>
+  <link rel="shortcut icon" type="image/png" href="img/favicon.png" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Arial', sans-serif;
+      background-color: #add8e6;
+      overflow: hidden;
+    }
+    
+    .emoji {
+      position: absolute;
+      font-size: 32px;
+      pointer-events: none;
+      animation: fall linear infinite;
+      z-index: 0;
+      color: #333;
+    }
+    
+    @keyframes fall {
+      0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+    
+    .container {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    
+    .gift-container {
+      text-align: center;
+      width: 100%;
+      max-width: 600px;
+    }
+    
+    .gift-emoji {
+      font-size: 150px;
+      margin: 20px 0;
+    }
+    
+    .gift-text {
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    
+    .buttons {
+      display: flex;
+      gap: 40px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    button {
+      padding: 12px 30px;
+      background-color: #ff69b4;
+      color: white;
+      border: 2px solid #ff69b4;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      transform-origin: center;
+      width: 150px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    
+    /* 响应式设计 */
+    @media (max-width: 768px) {
+      .gift-emoji {
+        font-size: 120px;
+        margin: 15px 0;
+      }
+      
+      .gift-text {
+        font-size: 20px;
+        margin-bottom: 15px;
+      }
+      
+      .buttons {
+        gap: 20px;
+      }
+      
+      button {
+        padding: 10px 25px;
+        font-size: 14px;
+        width: 130px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .container {
+        padding: 15px;
+      }
+      
+      .gift-emoji {
+        font-size: 100px;
+      }
+      
+      .gift-text {
+        font-size: 18px;
+      }
+      
+      .buttons {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+      }
+      
+      button {
+        width: 100%;
+        max-width: 200px;
+      }
+    }
+    
+    #dont-know-btn {
+      transition: all 0.1s ease;
+      position: relative;
+    }
+    
+    button:hover {
+      background-color: #ff1493;
+      border-color: #ff1493;
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(255, 105, 180, 0.3);
+    }
+    
+    .emoji-toggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 100;
+      background-color: #ff69b4;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      font-size: 24px;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .emoji-toggle:hover {
+      transform: scale(1.1);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+    
+    .emoji-toggle.off {
+      background-color: #ccc;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="gift-container">
+      <p class="gift-text">这有一个礼物，你想知道里面是什么吗？</p>
+      <div class="gift-emoji">🎁</div>
+      <div class="buttons">
+        <button id="know-btn" onclick="showGift()">我想知道！</button>
+        <button id="dont-know-btn" onclick="hideGift()">不想知道</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Emoji开关按钮 -->
+  <button class="emoji-toggle" onclick="toggleEmojis()">😀</button>
+
+  <script>
+    // 生成随机emoji
+    const emojis = ['🎁', '🎉', '🎂', '🎈', '🌟', '💖', '🎵', '🎸', '📱', '💄', '🎀', '💝', '🎯', '🎮', '🎲', '🎨', '🎭', '🎪', '🎡', '🎢', '🎠', '🎏', '🎀', '🎁', '🎗️', '🎟️', '🎫', '🎖️', '🏆', '🏅', '🎓', '🎒', '🎏', '🎀', '🎁', '🎗️', '🎊', '🎋', '🎍', '🎎', '🎏', '🎐', '🎑', '🎃', '🎄', '🎅', '🎆', '🎇', '🎈', '🎉', '🎊', '🎋', '🎍', '🎎', '🎏', '🎐', '🎑', '🎃', '🎄', '🎅', '🎆', '🎇', '🍰', '🍩', '🍪', '🍬', '🍭', '🍯', '🍓', '🍒', '🍑', '🍍', '🦄', '🐨', '🐼', '🐵', '🐸', '🐙', '🦋', '🌺', '🌸', '🌼', '🌻', '🌈', '🌟', '⭐', '💫', '✨', '🎯', '⚽', '🏀', '🎾', '🏐', '🏈', '🎿', '🏂', '🎣', '🎹', '🎺', '🎻', '📷', '📹', '🎯', '🎨', '🎭', '🎪', '🎡', '🎢', '🎠'];
+    
+    let emojisEnabled = true;
+    let emojiInterval;
+    
+    function createEmoji() {
+      if (!emojisEnabled) return;
+      
+      const emoji = document.createElement('div');
+      emoji.className = 'emoji';
+      emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      emoji.style.left = Math.random() * 100 + '%';
+      emoji.style.top = '-50px'; // 初始位置在视口上方
+      emoji.style.animationDuration = (Math.random() * 5 + 3) + 's';
+      emoji.style.fontSize = (Math.random() * 20 + 24) + 'px';
+      document.body.appendChild(emoji);
+    }
+    
+    // 检测emoji是否到达底部，到达底部就移除
+    function checkEmojis() {
+      const emojis = document.querySelectorAll('.emoji');
+      const windowHeight = window.innerHeight;
+      
+      emojis.forEach(emoji => {
+        const rect = emoji.getBoundingClientRect();
+        if (rect.top > windowHeight) {
+          emoji.remove();
+        }
+      });
+      
+      // 继续检测
+      requestAnimationFrame(checkEmojis);
+    }
+    
+    // 开始检测
+    checkEmojis();
+    
+    // 定时创建emoji
+    emojiInterval = setInterval(createEmoji, 100);
+    
+    // 初始创建一批emoji
+    for (let i = 0; i < 50; i++) {
+      setTimeout(createEmoji, i * 50);
+    }
+    
+    // 切换emoji开关
+    function toggleEmojis() {
+      emojisEnabled = !emojisEnabled;
+      const toggleButton = document.querySelector('.emoji-toggle');
+      
+      if (emojisEnabled) {
+        toggleButton.classList.remove('off');
+        toggleButton.textContent = '😀';
+        // 重启emoji生成
+        emojiInterval = setInterval(createEmoji, 100);
+        // 初始创建一批emoji
+        for (let i = 0; i < 50; i++) {
+          setTimeout(createEmoji, i * 50);
+        }
+      } else {
+        toggleButton.classList.add('off');
+        toggleButton.textContent = '😴';
+        // 停止emoji生成
+        clearInterval(emojiInterval);
+        // 清除所有现有emoji
+        const existingEmojis = document.querySelectorAll('.emoji');
+        existingEmojis.forEach(emoji => emoji.remove());
+      }
+    }
+    
+    // 显示礼物内容
+    function showGift() {
+      // 获取礼盒和按钮元素
+      const giftEmoji = document.querySelector('.gift-emoji');
+      const buttons = document.querySelector('.buttons');
+      const giftText = document.querySelector('.gift-text');
+      
+      // 添加消失动画
+      giftEmoji.style.transition = 'all 1s ease-out';
+      buttons.style.transition = 'all 1s ease-out';
+      giftText.style.transition = 'all 1s ease-out';
+      
+      // 开始消失动画
+      giftEmoji.style.opacity = '0';
+      giftEmoji.style.transform = 'scale(0.8)';
+      buttons.style.opacity = '0';
+      buttons.style.transform = 'scale(0.8)';
+      giftText.style.opacity = '0';
+      
+      // 动画完成后创建纸张emoji
+      setTimeout(() => {
+        // 隐藏原始元素
+        giftEmoji.style.display = 'none';
+        buttons.style.display = 'none';
+        giftText.style.display = 'none';
+        
+        // 创建纸张emoji
+        const paperEmoji = document.createElement('div');
+        paperEmoji.className = 'gift-emoji';
+        paperEmoji.textContent = '📜';
+        paperEmoji.style.opacity = '0';
+        paperEmoji.style.transform = 'scale(0.8)';
+        paperEmoji.style.transition = 'all 1s ease-in';
+        
+        // 插入到礼盒位置
+        const giftContainer = document.querySelector('.gift-container');
+        giftContainer.appendChild(paperEmoji);
+        
+        // 创建文本元素
+        const textElement = document.createElement('div');
+        textElement.style.fontSize = '24px';
+        textElement.style.color = '#333';
+        textElement.style.marginTop = '20px';
+        textElement.style.opacity = '0';
+        textElement.style.transition = 'all 1s ease-in';
+        textElement.style.textAlign = 'center';
+        giftContainer.appendChild(textElement);
+        
+        // 触发纸张emoji的显示动画
+        setTimeout(() => {
+          paperEmoji.style.opacity = '1';
+          paperEmoji.style.transform = 'scale(1)';
+          
+          // 显示第一行文字
+          setTimeout(() => {
+            textElement.textContent = '恭喜你中了大奖！我看看...';
+            textElement.style.opacity = '1';
+            
+            // 第一行文字消失，显示第二行文字
+            setTimeout(() => {
+              textElement.style.opacity = '0';
+              
+              setTimeout(() => {
+                textElement.textContent = '上面写着24-1-9090！似乎还有一封信在里面...点击他看看吧！';
+                textElement.style.opacity = '1';
+              }, 1000);
+            }, 2000);
+          }, 500);
+        }, 10);
+        
+        // 为纸张emoji添加点击事件
+        let canClick = false;
+        paperEmoji.style.cursor = 'pointer';
+        paperEmoji.style.pointerEvents = 'auto';
+        
+        // 点击事件处理
+        paperEmoji.addEventListener('click', (e) => {
+          if (canClick) {
+            window.location.href = 'birthday.html';
+          } else {
+            // 显示wait!提示
+            showWaitMessage(e.clientX, e.clientY);
+          }
+        });
+        
+        // 两秒后允许点击
+        setTimeout(() => {
+          canClick = true;
+        }, 5500); // 纸张显示(1s) + 第一行文字(2s) + 第二行文字显示(1s) + 额外2s
+        
+        // 显示wait!提示的函数
+        function showWaitMessage(x, y) {
+          const waitMessage = document.createElement('div');
+          waitMessage.textContent = 'wait!';
+          waitMessage.style.position = 'fixed';
+          waitMessage.style.left = x + 'px';
+          waitMessage.style.top = y + 'px';
+          waitMessage.style.fontSize = '16px';
+          waitMessage.style.color = '#333';
+          waitMessage.style.zIndex = '100';
+          waitMessage.style.pointerEvents = 'none';
+          waitMessage.style.animation = 'floatUp 1s ease-out forwards';
+          
+          // 添加动画样式
+          const style = document.createElement('style');
+          style.textContent = `
+            @keyframes floatUp {
+              0% {
+                opacity: 1;
+                transform: translateY(0);
+              }
+              100% {
+                opacity: 0;
+                transform: translateY(-30px);
+              }
+            }
+          `;
+          document.head.appendChild(style);
+          
+          document.body.appendChild(waitMessage);
+          
+          // 动画结束后移除元素
+          setTimeout(() => {
+            waitMessage.remove();
+            style.remove();
+          }, 1000);
+        }
+      }, 1000);
+    }
+    
+    // 隐藏礼物内容
+    function hideGift() {
+      alert('没关系，如果你改变主意了随时可以回来查看！😊');
+    }
+    
+    // 为按钮添加定位
+    const knowBtn = document.getElementById('know-btn');
+    const dontKnowBtn = document.getElementById('dont-know-btn');
+    const container = document.querySelector('.container');
+    const giftText = document.querySelector('.gift-text');
+    let touchCount = 0;
+    
+    // 等待DOM加载完成后设置初始位置
+    window.addEventListener('load', () => {
+      // 确保按钮在初始位置，使用fixed定位
+      const buttonWidth = 150;
+      const buttonHeight = 40;
+      const centerX = window.innerWidth / 2;
+      const centerY = window.innerHeight / 2;
+      
+      // 设置"我想知道！"按钮的位置（礼盒左侧）
+      knowBtn.style.position = 'fixed';
+      knowBtn.style.left = (centerX - buttonWidth - 80) + 'px';
+      knowBtn.style.top = (centerY + 180) + 'px'; // 增加top值，远离礼盒
+      knowBtn.style.zIndex = '10'; // 确保按钮在最上层
+      
+      // 设置"不想知道"按钮的位置（礼盒右侧）
+      dontKnowBtn.style.position = 'fixed';
+      dontKnowBtn.style.left = (centerX + 80) + 'px';
+      dontKnowBtn.style.top = (centerY + 180) + 'px'; // 增加top值，远离礼盒
+      dontKnowBtn.style.zIndex = '10'; // 确保按钮在最上层
+    });
+    
+    // 为"不想知道"按钮添加mouseenter事件，只在鼠标进入时计数一次
+    dontKnowBtn.addEventListener('mouseenter', () => {
+      // 增加触碰次数
+      touchCount++;
+      
+      // 当触碰次数达到5次时，修改文字
+      if (touchCount === 5) {
+        giftText.textContent = '你什么意思！💢';
+      }
+      
+      // 计算新位置（在整个网页范围内随机移动）
+      const btnRect = dontKnowBtn.getBoundingClientRect();
+      const newX = Math.random() * (window.innerWidth - btnRect.width);
+      const newY = Math.random() * (window.innerHeight - btnRect.height);
+      
+      // 平滑移动按钮
+      dontKnowBtn.style.position = 'fixed';
+      dontKnowBtn.style.left = newX + 'px';
+      dontKnowBtn.style.top = newY + 'px';
+      dontKnowBtn.style.zIndex = '10'; // 确保按钮在最上层
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎉Happy Birthday!</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Arial', sans-serif;
+      background-color: #add8e6;
+      overflow: hidden;
+    }
+    
+    .emoji {
+      position: absolute;
+      font-size: 24px;
+      pointer-events: none;
+      animation: fall linear infinite;
+      z-index: 0;
+      color: #333;
+    }
+    
+    @keyframes fall {
+      0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+    
+    .container {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    
+    h1 {
+      color: #333;
+      font-size: 36px;
+      margin-bottom: 40px;
+      width: 300px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    
+    .tip {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 14px;
+      color: #666;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+      width: 300px;
+    }
+    
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 2px solid #ddd;
+      border-radius: 5px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #ff69b4;
+      color: white;
+      border: 2px solid #ff69b4;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+      box-sizing: border-box;
+      transition: all 0.3s ease;
+      transform-origin: center;
+    }
+    
+    button:hover {
+      background-color: #ff1493;
+      border-color: #ff1493;
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(255, 105, 180, 0.3);
+    }
+    
+    .error-message {
+      color: red;
+      margin-top: 10px;
+      font-size: 14px;
+      display: none;
+      text-align: center;
+    }
+    
+    .emoji-toggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 100;
+      background-color: #ff69b4;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      font-size: 24px;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .emoji-toggle:hover {
+      transform: scale(1.1);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+    
+    .emoji-toggle.off {
+      background-color: #ccc;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <p class="tip">💡提示！按下F11开启全屏观看效果更好！</p>
+    <h1>Happy Birthday!!!</h1>
+    <div class="form-group">
+      <input type="text" id="username" value="YangQR" placeholder="用户名">
+    </div>
+    <div class="form-group">
+      <input type="password" id="password" placeholder="密码">
+    </div>
+    <div class="form-group">
+      <button onclick="checkPassword()">进入</button>
+    </div>
+    <p class="error-message" id="errorMessage">密码是你的生日，蠢死了</p>
+  </div>
+  
+  <!-- Emoji开关按钮 -->
+  <button class="emoji-toggle" onclick="toggleEmojis()">😀</button>
+
+  <script src="script/auth.js"></script>
+  <script>
+    // 生成随机emoji
+    const emojis = ['🎁', '🎉', '🎂', '🎈', '🌟', '💖', '🎵', '🎸', '📱', '💄', '🎀', '💝', '🎯', '🎮', '🎲', '🎨', '🎭', '🎪', '🎡', '🎢', '🎠', '🎏', '🎀', '🎁', '🎗️', '🎟️', '🎫', '🎖️', '🏆', '🏅', '🎓', '🎒', '🎏', '🎀', '🎁', '🎗️', '🎊', '🎋', '🎍', '🎎', '🎏', '🎐', '🎑', '🎃', '🎄', '🎅', '🎆', '🎇', '🎈', '🎉', '🎊', '🎋', '🎍', '🎎', '🎏', '🎐', '🎑', '🎃', '🎄', '🎅', '🎆', '🎇', '🍰', '🍩', '🍪', '🍬', '🍭', '🍯', '🍓', '🍒', '🍑', '🍍', '🦄', '🐨', '🐼', '🐵', '🐸', '🐙', '🦋', '🌺', '🌸', '🌼', '🌻', '🌈', '🌟', '⭐', '💫', '✨', '🎯', '⚽', '🏀', '🎾', '🏐', '🏈', '🎿', '🏂', '🎣', '🎹', '🎺', '🎻', '📷', '📹', '🎯', '🎨', '🎭', '🎪', '🎡', '🎢', '🎠'];
+    
+    let emojisEnabled = true;
+    let emojiInterval;
+    
+    function createEmoji() {
+      if (!emojisEnabled) return;
+      
+      const emoji = document.createElement('div');
+      emoji.className = 'emoji';
+      emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      emoji.style.left = Math.random() * 100 + '%';
+      emoji.style.top = '-50px'; // 初始位置在视口上方
+      emoji.style.animationDuration = (Math.random() * 5 + 3) + 's';
+      emoji.style.fontSize = (Math.random() * 20 + 24) + 'px';
+      document.body.appendChild(emoji);
+    }
+    
+    // 检测emoji是否到达底部，到达底部就移除
+    function checkEmojis() {
+      const emojis = document.querySelectorAll('.emoji');
+      const windowHeight = window.innerHeight;
+      
+      emojis.forEach(emoji => {
+        const rect = emoji.getBoundingClientRect();
+        if (rect.top > windowHeight) {
+          emoji.remove();
+        }
+      });
+      
+      // 继续检测
+      requestAnimationFrame(checkEmojis);
+    }
+    
+    // 开始检测
+    checkEmojis();
+    
+    // 定时创建emoji
+    emojiInterval = setInterval(createEmoji, 100);
+    
+    // 初始创建一批emoji
+    for (let i = 0; i < 50; i++) {
+      setTimeout(createEmoji, i * 50);
+    }
+    
+    // 切换emoji开关
+    function toggleEmojis() {
+      emojisEnabled = !emojisEnabled;
+      const toggleButton = document.querySelector('.emoji-toggle');
+      
+      if (emojisEnabled) {
+        toggleButton.classList.remove('off');
+        toggleButton.textContent = '😀';
+        // 重启emoji生成
+        emojiInterval = setInterval(createEmoji, 100);
+        // 初始创建一批emoji
+        for (let i = 0; i < 50; i++) {
+          setTimeout(createEmoji, i * 50);
+        }
+      } else {
+        toggleButton.classList.add('off');
+        toggleButton.textContent = '😴';
+        // 停止emoji生成
+        clearInterval(emojiInterval);
+        // 清除所有现有emoji
+        const existingEmojis = document.querySelectorAll('.emoji');
+        existingEmojis.forEach(emoji => emoji.remove());
+      }
+    }
+    
+
+  </script>
+</body>
+</html>
